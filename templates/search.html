@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Blood Donor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f5;
+            margin: 0;
+        }
+
+        header {
+            background: #c62828;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 550px;
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #c62828;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #8e0000;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #c62828;
+            text-decoration: none;
+        }
+
+        .results {
+            margin-top: 25px;
+        }
+
+        .donor {
+            background: #fff0f0;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🔍 Find Blood Donor</h1>
+        <p>Search for Available Donors</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Search Donors</h2>
+
+        <form action="/search" method="GET">
+
+            <label>Select Blood Group</label>
+
+            <select name="blood_group" required>
+                <option value="">Choose Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+
+            <label>Enter City</label>
+
+            <input type="text"
+                   name="city"
+                   placeholder="Enter your city"
+                   required>
+
+            <button type="submit">
+                Search Blood Donors
+            </button>
+
+        </form>
+
+        {% if donors is defined %}
+        <div class="results">
+
+            <h2>Search Results</h2>
+
+            {% for donor in donors %}
+            <div class="donor">
+                <h3>{{ donor[1] }}</h3>
+                <p>Blood Group: {{ donor[2] }}</p>
+                <p>City: {{ donor[3] }}</p>
+                <p>Contact: {{ donor[4] }}</p>
+            </div>
+            {% else %}
+            <p>No matching donors found.</p>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+        <div class="back">
+            <a href="/">← Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
