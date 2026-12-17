@@ -1,6 +1,7 @@
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request
 import sqlite3
+import os
 
 app = Flask(__name__)
 
@@ -37,7 +38,6 @@ def home():
 # Donor registration
 @app.route("/register", methods=["GET", "POST"])
 def register():
-
     if request.method == "POST":
 
         name = request.form.get("name", "").strip()
@@ -98,8 +98,8 @@ def search():
 
 
 # Run website
+create_database()
+
 if __name__ == "__main__":
-
-    create_database()
-
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
